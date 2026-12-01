@@ -20,10 +20,10 @@ h1{font-weight:400;font-size:32px;text-align:center;margin:0 0 14px}
 .avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;background:var(--ph);display:block}
 h2{font-weight:400;font-size:22px;margin:28px 0 8px}
 .mark{background:var(--hl);padding:0 2px}
-.paper{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:16px 14px;border-radius:2px;align-items:start}
+.paper{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:16px 14px;border-radius:2px;align-items:start}
 .paper.hl{background:var(--hl)}
-.thumb{position:relative;width:160px;height:160px;background:var(--ph)}
-.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb{position:relative;display:block;width:240px;height:170px;background:#fff;border:1px solid light-dark(#e3e3e3,#3a3f47);border-radius:4px;overflow:hidden}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .thumb .hover{opacity:0;transition:opacity .2s}
 .paper:hover .thumb .hover{opacity:1}
 .ptitle{font-weight:700;font-size:15.5px}
@@ -34,7 +34,7 @@ h2{font-weight:400;font-size:22px;margin:28px 0 8px}
 .news{padding-left:18px;margin:6px 0}.news li{margin:3px 0}.date{color:var(--muted);white-space:nowrap}
 footer{text-align:right;font-size:13px;color:var(--muted);margin-top:40px}
 @media(prefers-reduced-motion:reduce){.thumb .hover{transition:none}}
-@media(max-width:600px){header{grid-template-columns:1fr}.avatar{width:160px;height:160px;margin:0 auto;order:-1}.paper{grid-template-columns:1fr}.thumb{width:100%;max-width:320px;height:auto;aspect-ratio:1}}
+@media(max-width:600px){header{grid-template-columns:1fr}.avatar{width:160px;height:160px;margin:0 auto;order:-1}.paper{grid-template-columns:1fr}.thumb{width:100%;max-width:420px;height:auto;aspect-ratio:240/170}}
 </style>
 </head>
 <body>
@@ -157,7 +157,7 @@ const PAPERS = [
 // ==============================
 
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const placeholder=i=>`<svg viewBox="0 0 160 160" width="100%" height="100%" style="position:absolute;inset:0"><rect width="160" height="160" fill="hsl(${(i*67+205)%360} 45% 82%)"/><circle cx="58" cy="62" r="22" fill="hsl(${(i*67+205)%360} 55% 62%)"/><path d="M0 160 L60 96 L100 130 L130 104 L160 132 V160Z" fill="hsl(${(i*67+205)%360} 45% 48%)"/><text x="80" y="150" text-anchor="middle" font-size="11" fill="#fff" font-family="Lato,sans-serif">teaser image</text></svg>`;
+const placeholder=i=>`<svg viewBox="0 0 240 170" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0"><rect width="160" height="160" fill="hsl(${(i*67+205)%360} 45% 82%)"/><circle cx="58" cy="62" r="22" fill="hsl(${(i*67+205)%360} 55% 62%)"/><path d="M0 160 L60 96 L100 130 L130 104 L160 132 V160Z" fill="hsl(${(i*67+205)%360} 45% 48%)"/><text x="80" y="150" text-anchor="middle" font-size="11" fill="#fff" font-family="Lato,sans-serif">teaser image</text></svg>`;
 const media=(src,cls)=>/\.(mp4|webm)$/i.test(src)
   ? `<video class="${cls}" src="${esc(src)}" autoplay muted loop playsinline></video>`
   : `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
@@ -166,7 +166,7 @@ document.getElementById("news").innerHTML=NEWS.map(([d,t])=>`<li><span class="da
 
 document.getElementById("papers").innerHTML=PAPERS.map((p,i)=>`
   <div class="paper${p.highlight?" hl":""}">
-    <div class="thumb">${placeholder(i)}${p.teaser?media(p.teaser,"main"):""}${p.teaser_hover?media(p.teaser_hover,"hover"):""}</div>
+    <a class="thumb" ${p.teaser?`href="${esc(p.teaser)}" target="_blank" title="View full figure"`:""}>${placeholder(i)}${p.teaser?media(p.teaser,"main"):""}${p.teaser_hover?media(p.teaser_hover,"hover"):""}</a>
     <div>
       <div class="ptitle">${p.links&&Object.values(p.links)[0]?`<a href="${esc(Object.values(p.links)[0])}">${esc(p.title)}</a>`:esc(p.title)}</div>
       <div class="authors">${p.authors.map(a=>a===ME?`<span class="me">${esc(a)}</span>`:esc(a)).join(", ")}</div>
