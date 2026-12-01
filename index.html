@@ -8,8 +8,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
 <style>
 /* Layout inspired by Jon Barron's academic website (https://jonbarron.info, github.com/jonbarron/website) */
-:root{color-scheme:light dark;--bg:light-dark(#fff,#16181c);--ink:light-dark(#111,#e8e8e8);--muted:light-dark(#555,#a8adb5);--link:light-dark(#1772d0,#6aa8ff);--hl:light-dark(#ffffd0,#2c2a12);--ph:light-dark(#eef1f5,#23272e)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fff;--ink:#111;--muted:#555;--link:#1772d0;--hl:#ffffd0;--ph:#eef1f5}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Lato,Verdana,Helvetica,sans-serif}
 a{color:var(--link);text-decoration:none}a:hover{color:#f09228}
@@ -22,7 +21,7 @@ h2{font-weight:400;font-size:22px;margin:28px 0 8px}
 .mark{background:var(--hl);padding:0 2px}
 .paper{display:grid;grid-template-columns:240px minmax(0,1fr);gap:20px;padding:16px 14px;border-radius:2px;align-items:start}
 .paper.hl{background:var(--hl)}
-.thumb{position:relative;display:block;width:240px;height:170px;background:#fff;border:1px solid light-dark(#e3e3e3,#3a3f47);border-radius:4px;overflow:hidden}
+.thumb{position:relative;display:block;width:240px;height:170px;background:#fff;border:1px solid #e3e3e3;border-radius:4px;overflow:hidden}
 .thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}
 .thumb .hover{opacity:0;transition:opacity .2s}
 .paper:hover .thumb .hover{opacity:1}
