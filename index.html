@@ -1,219 +1,181 @@
-
-<!doctype html>
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<title>Jianfeng Zhao(赵建峰)</title>
-
-<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-<meta name="keywords" content="Jianfeng Zhao"> 
-<meta name="description" content="Jianfeng's home page">
-<link rel="stylesheet" href="css/jemdoc.css" type="text/css" />
-
-
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jianfeng Zhao (赵建峰)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout inspired by Jon Barron's academic website (https://jonbarron.info, github.com/jonbarron/website) */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16181c);--ink:light-dark(#111,#e8e8e8);--muted:light-dark(#555,#a8adb5);--link:light-dark(#1772d0,#6aa8ff);--hl:light-dark(#ffffd0,#2c2a12);--ph:light-dark(#eef1f5,#23272e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Lato,Verdana,Helvetica,sans-serif}
+a{color:var(--link);text-decoration:none}a:hover{color:#f09228}
+.wrap{max-width:820px;margin:0 auto;padding:24px 16px 48px}
+header{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:32px;align-items:center;padding:12px 0 24px}
+h1{font-weight:400;font-size:32px;text-align:center;margin:0 0 14px}
+.links{text-align:center;margin-top:14px}
+.avatar{width:220px;height:220px;border-radius:50%;object-fit:cover;background:var(--ph);display:block}
+h2{font-weight:400;font-size:22px;margin:28px 0 8px}
+.mark{background:var(--hl);padding:0 2px}
+.paper{display:grid;grid-template-columns:160px minmax(0,1fr);gap:20px;padding:16px 14px;border-radius:2px;align-items:start}
+.paper.hl{background:var(--hl)}
+.thumb{position:relative;width:160px;height:160px;background:var(--ph)}
+.thumb img,.thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.thumb .hover{opacity:0;transition:opacity .2s}
+.paper:hover .thumb .hover{opacity:1}
+.ptitle{font-weight:700;font-size:15.5px}
+.authors .me{font-weight:700;color:var(--ink)}
+.venue em{font-style:italic}
+.award{color:#c0392b}
+.tldr{margin-top:8px}
+.news{padding-left:18px;margin:6px 0}.news li{margin:3px 0}.date{color:var(--muted);white-space:nowrap}
+footer{text-align:right;font-size:13px;color:var(--muted);margin-top:40px}
+@media(prefers-reduced-motion:reduce){.thumb .hover{transition:none}}
+@media(max-width:600px){header{grid-template-columns:1fr}.avatar{width:160px;height:160px;margin:0 auto;order:-1}.paper{grid-template-columns:1fr}.thumb{width:100%;max-width:320px;height:auto;aspect-ratio:1}}
+</style>
 </head>
-
-
 <body>
+<div class="wrap">
 
-<div id="layout-content" style="margin-top:25px">
+<header>
+  <div>
+    <h1>Jianfeng Zhao 赵建峰</h1>
+    <p>I'm a Postdoctoral Researcher at <a href="https://www.uhn.ca/">University Health Network</a> in Toronto, where I work on artificial intelligence for medical imaging, computational pathology, and radiation oncology.</p>
+    <p>Previously, I was a Research Fellow in Radiation Oncology at <a href="https://www.mayoclinic.org/">Mayo Clinic</a> in Arizona. I received my PhD in Biomedical Engineering from <a href="https://www.uwo.ca/">Western University</a>, advised by Prof. Shuo Li, working on reliable multi-modality MRI analysis, contrast-free image synthesis, and diffusion models for medical imaging.</p>
+    <p>I serve as a reviewer for IEEE JBHI, TMI, KBS, TBD, and MICCAI.</p>
+    <div class="links"><a href="mailto:jianfeng.zhao@uhn.ca">Email</a> &nbsp;/&nbsp; <a href="https://scholar.google.com/citations?user=4Ebg_mMAAAAJ">Google Scholar</a> &nbsp;/&nbsp; <a href="https://www.linkedin.com/in/jianfeng-zhao-609267262/">LinkedIn</a></div>
+  </div>
+  <!-- 头像沿用仓库里已有的 assets/imgs/Me.jpg -->
+  <img class="avatar" src="assets/imgs/Me.jpg" alt="Profile photo" onerror="this.removeAttribute('src');this.alt=''">
+</header>
 
+<h2>News</h2>
+<ul class="news" id="news"></ul>
 
-<table>
-	<tbody>
-		<tr>
-			<td width="30%">
-				<div id="toptitle">
-					<h1>Jianfeng Zhao 赵建峰<h1>
-				</div>
-						
-                <h3>Research Fellow</h3>
+<h2>Research</h2>
+<p>My research focuses on reliable and interpretable deep learning for medical imaging: synthesizing contrast-enhanced images without contrast agents, multi-modality tumor segmentation and quantification, uncertainty and evidence modeling, and diffusion models for MRI reconstruction and radiotherapy. Representative papers are <span class="mark">highlighted</span>.</p>
 
-		<p>
-                    Radiation Oncology</br>
-                    Mayo Clinic </br>
+<div id="papers"></div>
 
-		</p>
-						
-                <h4>Ph.D</h4>
-		<p>
-                    School of Biomedical Engineering, Western University
-					</br>
-                    Email: jzhao525@uwo.ca </br>
-		</p>
-		<p>
-			<a href="https://www.linkedin.com/in/jianfeng-zhao-609267262/"><img src="assets/logos/LinkedIn_logo.png" height="30px"></a>&nbsp;&nbsp;
-			<a href="https://scholar.google.com/citations?user=4Ebg_mMAAAAJ&hl=zh-CN"><img src="assets/logos/Google_Scholar_black_logo.png" height="30px"></a>&nbsp;&nbsp;
-		</p>
-			
-			<td width="20%">
-				<img src="assets/imgs/Me.jpg" width="80%"/>
-			</td>
-			<td width="5%">
-				
-			</td>
-		<tr>
-	</tbody>
-</table>
-
-<h2>Short Bio</h2>
-I am currently a Research Fellow in Radiation Oncology at Mayo Clinic. I received my PhD in Biomedical Engineering from Western University. My research focuses on uncertainty-aware AI for medical imaging, with applications in segmentation, image reconstruction, proton therapy, and treatment planning. I am particularly interested in bridging AI methodologies with clinically meaningful healthcare applications.
-
-I have published over ten peer-reviewed papers in leading journals and conferences, including MedIA, KBS, CMIG, and MICCAI. My work involves close collaboration with both engineering and clinical teams to develop reliable and explainable AI systems for medical imaging. I have also served as a reviewer for JBHI, TMI, KBS, TBD, and MICCAI.
-<p style="color: red; font-weight: bold;">
-
-
-</p>
-
-
-
-<h2>Selected Publications</h2>
-
-<ul>
-	<li>
-        <b><font color="black">[MedIA 2025]</font></b> &emsp; When Evidence Modeling Meets Knowledge Distillation: Towards Reliable Contrast-Enhanced Knowledge Distillation for Non-Contrast Medical Image Segmentation<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/pii/S1361841525002245" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[IEEE JBHI 2025]</font></b> &emsp; Radiomics-Driven Diffusion Model and Monte Carlo Compression Sampling for Reliable Medical Image Synthesis<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://pubmed.ncbi.nlm.nih.gov/40853812/" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[IEEE JBHI 2025]</font></b> &emsp; T-CACE: A Time-Conditioned Autoregressive Contrast Enhancement Multi-Task Framework for Contrast-Free Liver MRI Synthesis, Segmentation, and Diagnosis<br>
-        Xiaojiao Xiao, <b><i>Jianfeng Zhao</i></b>, Qinmin Vivian Hu, and Guanghui Wang<br>
-	    <p>
-        [<a href="https://ieeexplore.ieee.org/abstract/document/11126975?casa_token=3jo5FnhZwjAAAAAA:4zdaS-wb9Dv3APq-cKFjGHLYrPYruYttp1d0NFK59csmPo2iZNCQEpjZlXUmeE2PvBgi5SQGjDI" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[KBS 2025]</font></b> &emsp; Uncertainty-guided and cross-modality attention network for liver tumor segmentation and quantification via integrating dynamic MRI<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/pii/S0950705125000693" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MICCAI 2024] <b><font color="red">[Oral]</font></b></font></b> &emsp; Center-to-Edge Denoising Diffusion Probabilistic Models with Cross-domain Attention for Undersampled MRI Reconstruction<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://papers.miccai.org/miccai-2024/paper/0748_paper.pdf" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[CMIG 2024]</font></b> &emsp; Evidence modeling for reliability learning and interpretable decision-making under multi-modality medical image segmentation<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/pii/S0895611124000995?casa_token=HNXQhsPNk8UAAAAA:tFAoeQa702aWvQZEUJpdOjeaVEweUtmJA9vkHp8yu218xScNBZXYh5jPgUyngFzfY-bSCrbABes" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MICCAI 2023]</font></b> &emsp; Learning Reliability of Multi-modality Medical Images for Tumor Segmentation via Evidence-Identified Denoising Diffusion Probabilistic Models<br>
-        <b><i>Jianfeng Zhao</i></b> and Shuo Li<br>
-	    <p>
-        [<a href="https://link.springer.com/chapter/10.1007/978-3-031-43901-8_65" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MedIA 2022]</font></b> &emsp; Task relevance driven adversarial learning for simultaneous detection, size grading, and quantification of hepatocellular carcinoma via integrating multi-modality MRI<br>
-        Xiaojiao Xiao, <b>Jianfeng Zhao</b>, and Shuo Li<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/pii/S1361841522002018?casa_token=CPaLxuegzIkAAAAA:41gBNYINy8BUONZH1m0gQ0utgjX4LfiDGI4TVSAk7qIALP4-NrFOiaHVRD8NsFKVK_-Agc8myUc" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MedIA 2021]</font></b> &emsp; United adversarial learning for liver tumor segmentation and detection of multi-modality non-contrast MRI<br>
-        <b><i>Jianfeng Zhao</i></b>, Dengwang Li, Xiaojiao Xiao, et al.<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/pii/S1361841521002000?casa_token=osuAN_oKqtwAAAAA:3G07mMPOK3v5HqB1EA7utucVrvljXOUh4fWRHt1yLmfIszIbwXm1TtqAHacY-o5gMgN9YEBqHko" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MICCAI 2021]</font></b> &emsp; mfTrans-Net: Quantitative Measurement of Hepatocellular Carcinoma via Multi-Function Transformer Regression Network<br>
-        <b><i>Jianfeng Zhao</i></b>, Xiaojiao Xiao, Shuo Li, et al.<br>
-	    <p>
-        [<a href="https://link.springer.com/chapter/10.1007/978-3-030-87240-3_8" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-	<li>
-        <b><font color="black">[MedIA 2020]</font></b> &emsp; Tripartite-GAN: synthesizing liver contrast-enhanced MRI to improve tumor detection<br>
-        <b><i>Jianfeng Zhao</i></b>, Dengwang Li, Shuo Li, et al.<br>
-	    <p>
-        [<a href="https://www.sciencedirect.com/science/article/abs/pii/S1361841520300335" target="_blank" rel="noopener">Paper</a>] 
-        </p>
-    </li>
-</ul>
-
-   
-    
-	
-</ul>
-<h2>Education</h2>
-
-<ul>
-    <li>
-        <p> 
-                        <strong>Ph.D.</strong> in Biomedical Engineering, 2022.01 - 2025.12 <br>
-                        Western University, Canada, supervised by Prof.<a href="https://engineering.case.edu/about/school-directory/shuo-li" target="_blank"> Shuo Li</a>
-                    </p>
-   </li>
-   <li>
-    <p> 
-                    <strong>Visiting Graduated Student</strong> in Biomedical Engineering, 2018.11 - 2020.03 <br>
-                    Western University, Canada, supervised by Prof.<a href="https://engineering.case.edu/about/school-directory/shuo-li" target="_blank"> Shuo Li</a>
-                </p>
-   </li>
-   <li>
-    <p> 
-                    <strong>M.E.</strong> Electronics and Communications Engineering, 2017.09 - 2020.06 <br>
-                    Shandong Normal University, China, supervised by Prof.<a href="https://scholar.google.com/citations?user=Z66SnKwAAAAJ&hl=zh-CN&oi=ao" target="_blank"> Dengwang Li</a>
-                </p>
-   </li>
-   <li>
-    <p> 
-                    <strong>B.S.</strong> Electronic and Information Engineering, 2013.09 - 2017.06 <br>
-                    Shandong Normal University, China
-                </p>
-   </li>
-</li>
-</ul>
-
-    
-    
-</ul>
-
-<h2>Academic Services</h2>
-
-<ul>
-    <li>
-        <strong>Reviewer:</strong>  
-    </li>
-    <li>
-    IEEE Journal of Biomedical and Health Informatics  
-    </li>
-    <li>
-    Knowledge-Based Systems   
-    </li>
-    <li>
-    IEEE Transactions on Big Data   
-    </li>
-   <li>
-    AAAI and MICCAI Conference
-    </li>
-</ul>
-
-<table width="100%"> 
-	<tr> 
-		<td align="center">&copy; Jianfeng Zhao | Last update: Jan 22, 2025</td>
-	</tr> 
-</table>
-
+<footer>Website template adapted from <a href="https://github.com/jonbarron/website">Jon Barron</a>.</footer>
 </div>
+
+<script>
+{
+// ====== 在这里改你的信息 ======
+const ME = "Jianfeng Zhao";   // 作者列表里会自动加粗
+
+const NEWS = [
+  ["2026.10", "Joined University Health Network as a Postdoctoral Researcher."],
+  ["2026.04", "Joined Mayo Clinic (Arizona) as a Research Fellow in Radiation Oncology."],
+  ["2025.10", "Our paper on evidence-guided contrast-enhanced knowledge distillation is published in Medical Image Analysis."],
+];
+
+// 每篇论文：teaser 是主图（jpg/png/gif/mp4 都行），teaser_hover 可选，鼠标悬停时切换
+// 主图放到 images/ 目录，文件名和下面 teaser 对应即可；没有图时显示占位色块
+const PAPERS = [
+  { title:"Generalizable Dose Denoising Using Diffusion Transformer Framework for Pencil Beam Scanning Proton Therapy",
+    authors:["Yuzhen Ding","Hongying Feng","Jianfeng Zhao","et al."],
+    venue:"Physics and Imaging in Radiation Oncology", year:2026,
+    teaser:"images/proton_dose.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S2405631626002010" },
+    tldr:"A diffusion transformer that denoises proton therapy dose distributions and generalizes across settings." },
+  { title:"When Evidence Modeling Meets Knowledge Distillation: Towards Reliable Contrast-Enhanced Knowledge Distillation for Non-Contrast Medical Image Segmentation",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"Medical Image Analysis", year:2025,
+    highlight:true,
+    teaser:"images/eckd.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S1361841525002245" },
+    tldr:"Evidence modeling makes knowledge distilled from contrast-enhanced images reliable for segmenting non-contrast scans." },
+  { title:"Uncertainty-Guided and Cross-Modality Attention Network for Liver Tumor Segmentation and Quantification via Integrating Dynamic MRI",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"Knowledge-Based Systems", year:2025,
+    teaser:"images/ucan.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S0950705125000693" },
+    tldr:"Uncertainty guidance and cross-modality attention over dynamic MRI for joint liver tumor segmentation and quantification." },
+  { title:"Radiomics-Driven Diffusion Model and Monte Carlo Compression Sampling for Reliable Medical Image Synthesis",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"IEEE Journal of Biomedical and Health Informatics", year:2025,
+    teaser:"images/radiomics_diffusion.jpg",
+    links:{ "paper":"https://ieeexplore.ieee.org/abstract/document/11141027/" },
+    tldr:"Radiomics features steer a diffusion model, and Monte Carlo compression sampling makes the synthesized images more reliable." },
+  { title:"T-CACE: A Time-Conditioned Autoregressive Contrast Enhancement Multi-Task Framework for Contrast-Free Liver MRI Synthesis, Segmentation, and Diagnosis",
+    authors:["Xiaojiao Xiao","Jianfeng Zhao","Qinmin Vivian Hu","Guanghui Wang"],
+    venue:"IEEE Journal of Biomedical and Health Informatics", year:2025,
+    teaser:"images/tcace.jpg",
+    links:{ "paper":"https://ieeexplore.ieee.org/abstract/document/11126975/" },
+    tldr:"Synthesizes multi-phase contrast-enhanced liver MRI without contrast agents, jointly with segmentation and diagnosis." },
+  { title:"Center-to-Edge Denoising Diffusion Probabilistic Models with Cross-Domain Attention for Undersampled MRI Reconstruction",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"MICCAI", year:2024,
+    teaser:"images/c2e_ddpm.jpg",
+    links:{ "paper":"https://link.springer.com/chapter/10.1007/978-3-031-72104-5_17" },
+    tldr:"A diffusion model that reconstructs undersampled MRI from the k-space center outward, with cross-domain attention." },
+  { title:"Evidence Modeling for Reliability Learning and Interpretable Decision-Making under Multi-Modality Medical Image Segmentation",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"Computerized Medical Imaging and Graphics", year:2024,
+    teaser:"images/evidence_seg.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S0895611124000995" },
+    tldr:"Learns how reliable each imaging modality is, for interpretable multi-modality segmentation." },
+  { title:"Learning Reliability of Multi-Modality Medical Images for Tumor Segmentation via Evidence-Identified Denoising Diffusion Probabilistic Models",
+    authors:["Jianfeng Zhao","Shuo Li"],
+    venue:"MICCAI", year:2023,
+    highlight:true,
+    teaser:"images/ei_ddpm.jpg",
+    links:{ "paper":"https://link.springer.com/chapter/10.1007/978-3-031-43901-8_65" },
+    tldr:"Combines evidence learning with diffusion models to weigh each MRI modality's reliability for tumor segmentation." },
+  { title:"Task Relevance Driven Adversarial Learning for Simultaneous Detection, Size Grading, and Quantification of Hepatocellular Carcinoma via Integrating Multi-Modality MRI",
+    authors:["Xiaojiao Xiao","Jianfeng Zhao","Shuo Li"],
+    venue:"Medical Image Analysis", year:2022,
+    teaser:"images/trdal.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S1361841522002018" },
+    tldr:"One adversarial framework that detects, size-grades and quantifies hepatocellular carcinoma from multi-modality MRI." },
+  { title:"mfTrans-Net: Quantitative Measurement of Hepatocellular Carcinoma via Multi-Function Transformer Regression Network",
+    authors:["Jianfeng Zhao","Xiaojiao Xiao","Dengwang Li","Jaron Chong","Zahra Kassam","Bo Chen","Shuo Li"],
+    venue:"MICCAI", year:2021,
+    teaser:"images/mftrans.jpg",
+    links:{ "paper":"https://link.springer.com/chapter/10.1007/978-3-030-87240-3_8" },
+    tldr:"A transformer regression network that directly measures hepatocellular carcinoma from MRI." },
+  { title:"United Adversarial Learning for Liver Tumor Segmentation and Detection of Multi-Modality Non-Contrast MRI",
+    authors:["Jianfeng Zhao","Dengwang Li","Xiaojiao Xiao","Fabio Accorsi","Harry Marshall","Tyler Cossetto","Dongkeun Kim","Daniel McCarthy","Cameron Dawson","Stefan Knezevic","Bo Chen","Shuo Li"],
+    venue:"Medical Image Analysis", year:2021,
+    highlight:true,
+    teaser:"images/uad.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S1361841521002000" },
+    tldr:"Segments and detects liver tumors from non-contrast MRI alone, removing the need for contrast agents." },
+  { title:"Tripartite-GAN: Synthesizing Liver Contrast-Enhanced MRI to Improve Tumor Detection",
+    authors:["Jianfeng Zhao","Dengwang Li","Zahra Kassam","Joanne Howey","Jaron Chong","Bo Chen","Shuo Li"],
+    venue:"Medical Image Analysis", year:2020,
+    highlight:true,
+    teaser:"images/tripartite_gan.jpg",
+    links:{ "paper":"https://www.sciencedirect.com/science/article/pii/S1361841520300335" },
+    tldr:"A GAN that synthesizes contrast-enhanced liver MRI from non-contrast scans, improving tumor detection without contrast agents." },
+];
+// ==============================
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const placeholder=i=>`<svg viewBox="0 0 160 160" width="100%" height="100%" style="position:absolute;inset:0"><rect width="160" height="160" fill="hsl(${(i*67+205)%360} 45% 82%)"/><circle cx="58" cy="62" r="22" fill="hsl(${(i*67+205)%360} 55% 62%)"/><path d="M0 160 L60 96 L100 130 L130 104 L160 132 V160Z" fill="hsl(${(i*67+205)%360} 45% 48%)"/><text x="80" y="150" text-anchor="middle" font-size="11" fill="#fff" font-family="Lato,sans-serif">teaser image</text></svg>`;
+const media=(src,cls)=>/\.(mp4|webm)$/i.test(src)
+  ? `<video class="${cls}" src="${esc(src)}" autoplay muted loop playsinline></video>`
+  : `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
+
+document.getElementById("news").innerHTML=NEWS.map(([d,t])=>`<li><span class="date">${esc(d)}</span> &nbsp;${esc(t)}</li>`).join("");
+
+document.getElementById("papers").innerHTML=PAPERS.map((p,i)=>`
+  <div class="paper${p.highlight?" hl":""}">
+    <div class="thumb">${placeholder(i)}${p.teaser?media(p.teaser,"main"):""}${p.teaser_hover?media(p.teaser_hover,"hover"):""}</div>
+    <div>
+      <div class="ptitle">${p.links&&Object.values(p.links)[0]?`<a href="${esc(Object.values(p.links)[0])}">${esc(p.title)}</a>`:esc(p.title)}</div>
+      <div class="authors">${p.authors.map(a=>a===ME?`<span class="me">${esc(a)}</span>`:esc(a)).join(", ")}</div>
+      <div class="venue"><em>${esc(p.venue)}</em>, ${esc(p.year)}${p.award?` &nbsp;<span class="award">(${esc(p.award)})</span>`:""}</div>
+      <div>${Object.entries(p.links||{}).map(([k,v])=>`<a href="${esc(v)}">${esc(k)}</a>`).join(" / ")}</div>
+      <div class="tldr">${esc(p.tldr||"")}</div>
+    </div>
+  </div>`).join("");
+}
+</script>
 </body>
 </html>
