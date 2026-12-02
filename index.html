@@ -30,7 +30,7 @@ h2{font-weight:400;font-size:22px;margin:28px 0 8px}
 .venue em{font-style:italic}
 .award{color:#c0392b}
 .tldr{margin-top:8px}
-.news{position:relative;padding-left:18px;margin:6px 0;overflow-y:auto;scrollbar-width:thin}.news.scrolling{border:1px solid #e6e6e6;border-radius:4px;padding:6px 10px 6px 26px}.news li{margin:3px 0}.date{color:var(--muted);white-space:nowrap}
+.news{position:relative;margin:6px 0;padding:6px 10px 6px 26px;border:1px solid transparent;border-radius:4px;line-height:1.5;max-height:calc(4 * 1.5em + 14px);overflow-y:auto;scrollbar-width:thin}.news.scrolling{border-color:#e6e6e6}.news li{margin:0}.date{color:var(--muted);white-space:nowrap}
 footer{text-align:right;font-size:13px;color:var(--muted);margin-top:40px}
 @media(prefers-reduced-motion:reduce){.thumb .hover{transition:none}}
 @media(max-width:600px){header{grid-template-columns:1fr}.avatar{width:160px;height:160px;margin:0 auto;order:-1}.paper{grid-template-columns:1fr}.thumb{width:100%;max-width:420px;height:auto;aspect-ratio:240/170}}
@@ -164,11 +164,9 @@ const media=(src,cls)=>/\.(mp4|webm)$/i.test(src)
   : `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
 
 document.getElementById("news").innerHTML=NEWS.map(([d,t])=>`<li><span class="date">${esc(d)}</span> &nbsp;${esc(t)}</li>`).join("");
-// News 最多显示 4 条，多出来的在框内滚动
+// News 最多显示 4 行，超出部分在框内滚动
 const newsEl=document.getElementById("news");
-const fitNews=()=>{const li=newsEl.children;
-  if(li.length>4){newsEl.classList.add("scrolling");newsEl.style.maxHeight="none";
-    newsEl.style.maxHeight=(li[4].offsetTop-li[0].offsetTop+14)+"px";}};
+const fitNews=()=>newsEl.classList.toggle("scrolling",newsEl.scrollHeight>newsEl.clientHeight+1);
 fitNews();addEventListener("resize",fitNews);document.fonts&&document.fonts.ready.then(fitNews);
 
 document.getElementById("papers").innerHTML=PAPERS.map((p,i)=>`
