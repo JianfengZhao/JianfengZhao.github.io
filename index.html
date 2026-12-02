@@ -31,7 +31,7 @@ h2{font-weight:700;font-size:22px;margin:30px 0 10px;padding-bottom:4px;border-b
 .award{color:#c0392b}
 .tldr{margin-top:8px}
 .news{position:relative;margin:6px 0;padding:6px 10px 6px 26px;border:1px solid transparent;border-radius:4px;line-height:1.5;max-height:calc(4 * 1.5em + 14px);overflow-y:auto;scrollbar-width:thin}.news.scrolling{border-color:#e6e6e6}.news li{margin:0}.date{color:var(--muted);white-space:nowrap}
-footer{text-align:right;font-size:13px;color:var(--muted);margin-top:40px}
+footer{text-align:center;padding-top:16px;border-top:1px solid #e3e3e3;font-size:13px;color:var(--muted);margin-top:40px}
 @media(prefers-reduced-motion:reduce){.thumb .hover{transition:none}}
 @media(max-width:600px){header{grid-template-columns:1fr}.avatar{width:160px;height:160px;margin:0 auto;order:-1}.paper{grid-template-columns:1fr}.thumb{width:100%;max-width:420px;height:auto;aspect-ratio:240/170}}
 </style>
@@ -63,7 +63,7 @@ footer{text-align:right;font-size:13px;color:var(--muted);margin-top:40px}
 
 <div id="papers"></div>
 
-<footer>Website template adapted from <a href="https://github.com/jonbarron/website">Jon Barron</a>.</footer>
+<footer>&copy; 2026 Jianfeng Zhao &nbsp;·&nbsp; Last updated: <span id="updated">December 2026</span></footer>
 </div>
 
 <script>
@@ -167,6 +167,8 @@ const media=(src,cls)=>/\.(mp4|webm)$/i.test(src)
   ? `<video class="${cls}" src="${esc(src)}" autoplay muted loop playsinline></video>`
   : `<img class="${cls}" src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
 
+// 页脚"最后更新"自动取网页文件的修改日期
+{const d=new Date(document.lastModified);if(!isNaN(d))document.getElementById("updated").textContent=d.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"});}
 document.getElementById("news").innerHTML=NEWS.map(([d,t])=>`<li><span class="date">${esc(d)}</span> &nbsp;${esc(t)}</li>`).join("");
 // News 最多显示 4 行，超出部分在框内滚动
 const newsEl=document.getElementById("news");
